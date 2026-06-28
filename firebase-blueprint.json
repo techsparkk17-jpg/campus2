@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Registered user profile information",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["username", "createdAt"]
+    },
+    "Book": {
+      "title": "Book Listing",
+      "description": "Book or notebook listed for sale, exchange, or donation",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "isbn": { "type": "string" },
+        "condition": { "type": "string" },
+        "school": { "type": "string" },
+        "subjectClass": { "type": "string" },
+        "transactionType": { "type": "string", "enum": ["sale", "exchange", "donation"] },
+        "price": { "type": "number" },
+        "exchangeOffer": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerUsername": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "author", "condition", "school", "subjectClass", "transactionType", "sellerId", "sellerUsername", "status", "createdAt"]
+    },
+    "Request": {
+      "title": "Transaction Request",
+      "description": "Request to buy, exchange, or receive a donated book",
+      "type": "object",
+      "properties": {
+        "bookId": { "type": "string" },
+        "bookTitle": { "type": "string" },
+        "requesterId": { "type": "string" },
+        "requesterUsername": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerUsername": { "type": "string" },
+        "transactionType": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined", "disputed", "resolved", "completed"] },
+        "message": { "type": "string" },
+        "proposedExchange": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookId", "bookTitle", "requesterId", "requesterUsername", "sellerId", "sellerUsername", "transactionType", "status", "createdAt"]
+    },
+    "WishlistItem": {
+      "title": "Wishlist Item",
+      "description": "A book a user wishes to find on campus",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "title": { "type": "string" },
+        "school": { "type": "string" },
+        "subjectClass": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "title", "school", "subjectClass", "createdAt"]
+    },
+    "UserReview": {
+      "title": "User Review",
+      "description": "Feedback rating and review for a user after transaction completion",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string" },
+        "reviewerId": { "type": "string" },
+        "reviewerUsername": { "type": "string" },
+        "revieweeId": { "type": "string" },
+        "revieweeUsername": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "reviewerId", "reviewerUsername", "revieweeId", "revieweeUsername", "rating", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Alert notification for a user when a wishlist item has a match",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["wishlist_match"] },
+        "bookId": { "type": "string" },
+        "bookTitle": { "type": "string" },
+        "sellerUsername": { "type": "string" },
+        "transactionType": { "type": "string" },
+        "price": { "type": "number" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "bookId", "bookTitle", "sellerUsername", "transactionType", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles indexed by Firebase Auth UID"
+    },
+    "books/{bookId}": {
+      "schema": "Book",
+      "description": "Available book listings"
+    },
+    "requests/{requestId}": {
+      "schema": "Request",
+      "description": "Transaction or exchange requests between users"
+    },
+    "wishlists/{wishlistId}": {
+      "schema": "WishlistItem",
+      "description": "User requested wishlists"
+    },
+    "reviews/{reviewId}": {
+      "schema": "UserReview",
+      "description": "Ratings and reviews left by students for other students"
+    },
+    "notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Alert notifications for matches and statuses"
+    }
+  }
+}

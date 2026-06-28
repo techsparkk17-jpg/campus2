@@ -1,0 +1,6 @@
+{
+  "name": "Campus BookShare",
+  "description": "A platform for students to buy, sell, exchange, and donate books and notebooks for specific classes and schools.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
